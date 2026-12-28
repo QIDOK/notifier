@@ -1,0 +1,21 @@
+{
+    "name": "qidok/notifier",
+    "description": "Notification service consuming payment events from kafka",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+    },
+    "autoload": {
+        "psr-4": {
+            "Notifier\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Notifier\\Tests\\": "tests/"
+        }
+    }
+}
