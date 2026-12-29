@@ -31,7 +31,9 @@ final readonly class RetryPolicy
             return false;
         }
 
-        return $attempt < count($this->delaysSeconds);
+        // attempt is 1-based and there is a delay for every retry we allow,
+        // so with three delays attempts 1, 2 and 3 all get to run
+        return $attempt <= count($this->delaysSeconds);
     }
 
     /**
