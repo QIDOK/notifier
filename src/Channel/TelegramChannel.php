@@ -31,6 +31,9 @@ final class TelegramChannel implements ChannelInterface
                     'text' => $this->formatText($notification),
                 ],
                 'timeout' => 10,
+                // guzzle throws on 4xx/5xx by default, which would bypass
+                // the status classification below - we want the response
+                'http_errors' => false,
             ]);
         } catch (GuzzleException $e) {
             throw ChannelException::transient('Telegram api unreachable: '.$e->getMessage());
