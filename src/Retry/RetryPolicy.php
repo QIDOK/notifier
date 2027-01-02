@@ -41,7 +41,7 @@ final readonly class RetryPolicy
      */
     public function delayFor(int $attempt): int
     {
-        return $this->delaysSeconds[$attempt - 1] ?? end($this->delaysSeconds);
+        return $this->delaysSeconds[$attempt - 1] ?? $this->delaysSeconds[count($this->delaysSeconds) - 1];
     }
 
     /**
